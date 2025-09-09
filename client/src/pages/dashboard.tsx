@@ -30,7 +30,7 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard/metrics"],
   });
 
-  const { data: recentProducts, isLoading: productsLoading } = useQuery({
+  const { data: recentProducts, isLoading: productsLoading } = useQuery<any[]>({
     queryKey: ["/api/products?limit=5"],
   });
 
@@ -71,8 +71,8 @@ export default function Dashboard() {
       </div>
 
       {/* Metrics Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in">
+        <Card className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background border-primary/20 hover-lift transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -83,14 +83,15 @@ export default function Dashboard() {
                   Active inventory
                 </p>
               </div>
-              <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary/80 rounded-xl flex items-center justify-center shadow-lg">
                 <Package className="h-6 w-6 text-primary-foreground" />
               </div>
             </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none" />
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="relative overflow-hidden bg-gradient-to-br from-destructive/10 via-background to-background border-destructive/20 hover-lift transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -101,14 +102,15 @@ export default function Dashboard() {
                   Needs attention
                 </p>
               </div>
-              <div className="w-12 h-12 bg-destructive rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-destructive to-destructive/80 rounded-xl flex items-center justify-center shadow-lg">
                 <AlertTriangle className="h-6 w-6 text-destructive-foreground" />
               </div>
             </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-destructive/5 to-transparent pointer-events-none" />
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="relative overflow-hidden bg-gradient-to-br from-chart-2/10 via-background to-background border-chart-2/20 hover-lift transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -119,14 +121,15 @@ export default function Dashboard() {
                   All verified
                 </p>
               </div>
-              <div className="w-12 h-12 bg-chart-2 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-chart-2 to-chart-2/80 rounded-xl flex items-center justify-center shadow-lg">
                 <Truck className="h-6 w-6 text-white" />
               </div>
             </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-chart-2/5 to-transparent pointer-events-none" />
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="relative overflow-hidden bg-gradient-to-br from-chart-4/10 via-background to-background border-chart-4/20 hover-lift transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -137,16 +140,17 @@ export default function Dashboard() {
                   Awaiting confirmation
                 </p>
               </div>
-              <div className="w-12 h-12 bg-chart-1 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-chart-4 to-chart-4/80 rounded-xl flex items-center justify-center shadow-lg">
                 <ArrowUpDown className="h-6 w-6 text-white" />
               </div>
             </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-chart-4/5 to-transparent pointer-events-none" />
           </CardContent>
         </Card>
       </div>
 
       {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-slide-up">
         <InventoryChart />
         <VendorPerformance />
       </div>
@@ -175,8 +179,8 @@ export default function Dashboard() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {recentProducts?.slice(0, 5).map((product: any) => (
-                    <div key={product.id} className="flex items-center justify-between p-4 bg-muted rounded-lg hover-elevate">
+                  {(recentProducts || []).slice(0, 5).map((product: any) => (
+                    <div key={product.id} className="flex items-center justify-between p-4 bg-muted rounded-lg hover-elevate transition-all duration-200 hover:scale-[1.02]">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-card rounded-lg flex items-center justify-center">
                           <Package className="h-5 w-5 text-muted-foreground" />
