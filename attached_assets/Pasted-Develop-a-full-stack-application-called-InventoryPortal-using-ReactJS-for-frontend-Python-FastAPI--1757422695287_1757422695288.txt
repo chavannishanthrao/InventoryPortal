@@ -1,0 +1,159 @@
+Develop a full-stack application called InventoryPortal using ReactJS for frontend, Python (FastAPI/Django/Flask) for backend, and PostgreSQL as the database.
+
+🔹 Core Features
+
+Dashboard
+
+Display key inventory metrics (stock levels, vendor statistics, pending shipments, damaged items, expiry alerts).
+
+Show real-time notifications.
+
+Vendor Management (CRUD Vendors)
+
+Add, edit, delete, and list vendors.
+
+Maintain product mapping under each vendor.
+
+Generate purchase orders from vendors and send emails directly.
+
+Store vendor price history for future comparisons.
+
+Inventory Management
+
+Products (CRUD)
+
+Add products manually or via barcode scanning.
+
+On scanning, pre-fill product details in a form (user can edit before saving).
+
+Fields: product_id, vendor_name, product_name, quantity, purchase_price, selling_price, offer_price, tax_amount, description, expiry_date.
+
+Generate a barcode automatically for each product.
+
+Stock Transfers
+
+Products purchased by the Mother Hub are stored in inventory.
+
+Products can be transferred to Dock Stores.
+
+On transfer, generate an internal invoice (with dock address & items).
+
+Dock Store Receiving
+
+Dock manager scans received items.
+
+System updates received status.
+
+If items are missing/damaged, dock manager updates the status → Mother Hub notified.
+
+Returns Handling
+
+Reasons: Non-movement items, damages/leakages.
+
+Returned items are marked in the system.
+
+Expiry Alerts
+
+If 50% of the shelf life is reached, send a notification to Mother Hub.
+
+Dock Store Management (CRUD Docks)
+
+Create & manage multiple dock stores (Dock 1, Dock 2, Dock 3).
+
+Track shipments sent to each dock.
+
+Dock managers update selling price and selling date when items are sold to TimelyMart.
+
+User Management & Roles/Permissions
+
+Role-based access control (RBAC).
+
+Module-level and field-level permissions.
+
+Two different logins:
+
+Mother Hub Login (super admin controls hub & docks).
+
+Dock Store Login (dock-level restricted access).
+
+Notification Module
+
+Customizable notification system.
+
+Notifications for:
+
+Shipment sent to dock.
+
+Shipment received at dock.
+
+Damaged/missing items.
+
+Items returned to Mother Hub.
+
+Expiry alerts (50% life reached).
+
+🔹 Technical Requirements
+
+Frontend (ReactJS)
+
+Role-based UI rendering.
+
+Barcode scanning integration.
+
+Data visualization (charts/graphs for dashboard).
+
+Notification bell & popup system.
+
+Backend (Python - FastAPI/Django/Flask)
+
+RESTful APIs for CRUD operations.
+
+Authentication & authorization (JWT/OAuth2).
+
+Business logic for inventory transfers, invoices, returns, expiry checks.
+
+Email integration for vendor purchase orders.
+
+Barcode generation library integration.
+
+Database (PostgreSQL)
+
+Vendors table.
+
+Products table.
+
+Dock Stores table.
+
+Users & Roles table.
+
+Shipments & Invoices table.
+
+Returns & Notifications table.
+
+🔹 Workflow
+
+Mother Hub purchases products → Adds via scanner/manual entry.
+
+Products stored in central inventory with barcodes.
+
+Mother Hub sends products → Dock (invoice generated).
+
+Dock scans items → Confirms receipt → Updates missing/damaged items → Sends notification back.
+
+If items returned → Mother Hub acknowledges receipt → Updates inventory.
+
+Dock updates selling price/date when sold to TimelyMart.
+
+Expiry check → If shelf life ≥ 50% consumed → Notification to Mother Hub.
+
+🔹 Deliverables
+
+Frontend (ReactJS App) with role-based UI, dashboards, barcode scanning, and CRUD forms.
+
+Backend (Python API) with all business logic, barcode generation, expiry checks, and email notifications.
+
+Database (PostgreSQL) schema design with migrations.
+
+Notification system (email + in-app).
+
+Security: Authentication + RBAC (field & module level).
